@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Blank Project</title><meta name="title" content="Blank Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>QuickData Ghana</title>
+
+  <!-- Paystack Live Checkout -->
+  <script src="https://js.paystack.co/v2/inline.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f3f7f5;
+      color: #222;
+    }
+
+    header {
+      background: #087443;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    header h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 15px;
+    }
+
+    .container {
+      width: 94%;
+      max-width: 680px;
+      margin: 25px auto;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 5px 25px rgba(0,0,0,.08);
+    }
+
+    h2 {
+      color: #087443;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 16px 0 7px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #ccc;
+      border-radius: 9px;
+      font-size: 16px;
+      outline: none;
+      background: white;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #087443;
+    }
+
+    .bundles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .bundle {
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      padding: 17px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: .2s;
+      background: white;
+    }
+
+    .bundle:hover {
+      border-color: #087443;
+      transform: translateY(-2px);
+    }
+
+    .bundle.selected {
+      border-color: #087443;
+      background: #e8f7ef;
+    }
+
+    .bundle-name {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .bundle-network {
+      color: #777;
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .bundle-price {
+      color: #087443;
+      font-size: 17px;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .deal {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 7px;
+      border-radius: 5px;
+      background: #fff0bd;
+      color: #745700;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    #selectedInfo {
+      display: none;
+      margin-top: 15px;
+      padding: 13px;
+      text-align: center;
+      border-radius: 9px;
+      background: #f0f4f1;
+    }
+
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 9px;
+      padding: 15px;
+      margin-top: 25px;
+      background: #087443;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #065d36;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #message {
+      display: none;
+      margin-top: 15px;
+      padding: 13px;
+      border-radius: 9px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    #message.success {
+      display: block;
+      background: #e5f7ec;
+      color: #087443;
+    }
+
+    #message.error {
+      display: block;
+      background: #ffe8e8;
+      color: #b00020;
+    }
+
+    .notice {
+      margin-top: 20px;
+      padding: 13px;
+      background: #f5f5f5;
+      border-radius: 9px;
+      color: #666;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+      font-size: 13px;
+    }
+
+    @media(max-width: 500px) {
+      .bundles {
+        grid-template-columns: 1fr;
+      }
+
+      header h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+
+
+
+
+<header>
+  <h1>QuickData Ghana</h1>
+  <p>Cheap &amp; Affordable Data Bundles</p>
+</header>
+
+<div class="container">
+
+  <div class="card">
+
+    <h2>Buy Data Bundle</h2>
+
+    <label for="phone">
+      Phone Number
+    </label>
+
+    <input id="phone" type="tel" maxlength="10" inputmode="numeric" placeholder="0241234567">
+
+    <label for="email">
+      Email Address
+    </label>
+
+    <input id="email" type="email" placeholder="you@example.com">
+
+    <label for="network">
+      Select Network
+    </label>
+
+    <select id="network">
+
+      <option value="">
+        Choose network
+      </option>
+
+      <option value="MTN">
+        MTN
+      </option>
+
+      <option value="Telecel">
+        Telecel
+      </option>
+
+      <option value="AirtelTigo">
+        AirtelTigo
+      </option>
+
+    </select>
+
+    <label>
+      Select Data Package
+    </label>
+
+    <div class="bundles" id="bundles"></div>
+
+    <div id="selectedInfo"></div>
+
+    <button id="payButton">
+      Pay with Paystack
+    </button>
+
+    <div id="message"></div>
+
+    <div class="notice">
+      <strong>How it works</strong><br><br>
+
+      1. Enter the phone number.<br>
+      2. Select your network.<br>
+      3. Select your data package.<br>
+      4. Pay securely with Paystack.<br>
+      5. Your order will be processed after payment verification.
+    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  © 2026 QuickData Ghana
+</footer>
+
+
+<script>
+
+  /*
+   * =========================================
+   * PAYSTACK LIVE PUBLIC KEY
+   * =========================================
+   *
+   * This is a PUBLIC key and can be used
+   * in frontend HTML.
+   *
+   * NEVER put an sk_live_ secret key here.
+   */
+
+  const PAYSTACK_PUBLIC_KEY =
+    "pk_live_6c39bf6e75c04ccbc533870514c2de6785ed211b";
+
+
+  /*
+   * =========================================
+   * DATA PACKAGES
+   * =========================================
+   */
+
+  const bundles = [
+
+    /* MTN */
+
+    {
+      id: "mtn-500mb",
+      network: "MTN",
+      name: "500MB",
+      price: 3
+    },
+
+    {
+      id: "mtn-1gb",
+      network: "MTN",
+      name: "1GB",
+      price: 5
+    },
+
+    {
+      id: "mtn-2gb",
+      network: "MTN",
+      name: "2GB",
+      price: 9
+    },
+
+    {
+      id: "mtn-3gb",
+      network: "MTN",
+      name: "3GB",
+      price: 13
+    },
+
+    {
+      id: "mtn-5gb",
+      network: "MTN",
+      name: "5GB",
+      price: 20
+    },
+
+
+    /* TELECEL */
+
+    {
+      id: "telecel-500mb",
+      network: "Telecel",
+      name: "500MB",
+      price: 2.5
+    },
+
+    {
+      id: "telecel-1gb",
+      network: "Telecel",
+      name: "1GB",
+      price: 3.5
+    },
+
+    {
+      id: "telecel-2gb",
+      network: "Telecel",
+      name: "2GB",
+      price: 7
+    },
+
+    {
+      id: "telecel-3gb",
+      network: "Telecel",
+      name: "3GB",
+      price: 10
+    },
+
+    {
+      id: "telecel-5gb",
+      network: "Telecel",
+      name: "5GB",
+      price: 16
+    },
+
+
+    /* AIRTELTIGO */
+
+    {
+      id: "airteltigo-500mb",
+      network: "AirtelTigo",
+      name: "500MB",
+      price: 2.5
+    },
+
+    {
+      id: "airteltigo-1gb",
+      network: "AirtelTigo",
+      name: "1GB",
+      price: 3.5
+    },
+
+    {
+      id: "airteltigo-2gb",
+      network: "AirtelTigo",
+      name: "2GB",
+      price: 7
+    },
+
+    {
+      id: "airteltigo-3gb",
+      network: "AirtelTigo",
+      name: "3GB",
+      price: 10
+    },
+
+    {
+      id: "airteltigo-5gb",
+      network: "AirtelTigo",
+      name: "5GB",
+      price: 16
+    }
+
+  ];
+
+
+  let selectedBundle = null;
+
+
+  const network =
+    document.getElementById("network");
+
+  const bundlesBox =
+    document.getElementById("bundles");
+
+  const selectedInfo =
+    document.getElementById("selectedInfo");
+
+  const payButton =
+    document.getElementById("payButton");
+
+  const message =
+    document.getElementById("message");
+
+
+  /*
+   * SHOW MESSAGE
+   */
+
+  function showMessage(
+    text,
+    type
+  ) {
+
+    message.textContent =
+      text;
+
+    message.className =
+      type;
+
+  }
+
+
+  /*
+   * DISPLAY PACKAGES
+   */
+
+  function renderBundles() {
+
+    bundlesBox.innerHTML = "";
+
+    selectedInfo.style.display =
+      "none";
+
+
+    const selectedNetwork =
+      network.value;
+
+
+    if (!selectedNetwork) {
+
+      bundlesBox.innerHTML = `
+        <div style="
+          grid-column:1/-1;
+          text-align:center;
+          padding:20px;
+          color:#777;
+        ">
+          Select a network to view
+          available packages.
+        </div>
+      `;
+
+      return;
+
+    }
+
+
+    const filtered =
+      bundles.filter(
+        bundle =>
+          bundle.network ===
+          selectedNetwork
+      );
+
+
+    filtered.forEach(
+      bundle => {
+
+        const div =
+          document.createElement(
+            "div"
+          );
+
+
+        div.className =
+          "bundle";
+
+
+        if (
+          selectedBundle &&
+          selectedBundle.id ===
+          bundle.id
+        ) {
+
+          div.classList.add(
+            "selected"
+          );
+
+        }
+
+
+        const deal =
+          bundle.price <= 5
+            ? `<span class="deal">
+                 CHEAP DEAL
+               </span>`
+            : "";
+
+
+        div.innerHTML = `
+
+          <div class="bundle-name">
+            ${bundle.name}
+          </div>
+
+          <div class="bundle-network">
+            ${bundle.network}
+          </div>
+
+          <div class="bundle-price">
+            GH₵${bundle.price.toFixed(2)}
+          </div>
+
+          ${deal}
+
+        `;
+
+
+        div.addEventListener(
+          "click",
+          () => {
+
+            selectedBundle =
+              bundle;
+
+            renderBundles();
+
+
+            selectedInfo.innerHTML = `
+              <strong>
+                ${bundle.network}
+                ${bundle.name}
+              </strong>
+
+              —
+              GH₵${bundle.price.toFixed(2)}
+            `;
+
+
+            selectedInfo.style.display =
+              "block";
+
+          }
+        );
+
+
+        bundlesBox.appendChild(
+          div
+        );
+
+      }
+    );
+
+  }
+
+
+  /*
+   * NETWORK CHANGE
+   */
+
+  network.addEventListener(
+    "change",
+    () => {
+
+      selectedBundle = null;
+
+      renderBundles();
+
+    }
+  );
+
+
+  /*
+   * PAYSTACK PAYMENT
+   */
+
+  payButton.addEventListener(
+    "click",
+    () => {
+
+      const phone =
+        document
+          .getElementById("phone")
+          .value
+          .trim();
+
+
+      const email =
+        document
+          .getElementById("email")
+          .value
+          .trim();
+
+
+      /*
+       * PHONE CHECK
+       */
+
+      if (
+        !/^0\d{9}$/.test(phone)
+      ) {
+
+        showMessage(
+          "Please enter a valid Ghana phone number.",
+          "error"
+        );
+
+        return;
+
+      }
+
+
+      /*
+       * EMAIL CHECK
+       */
+
+      if (
+        !/^\S+@\S+\.\S+$/.test(email)
+      ) {
+
+        showMessage(
+          "Please enter a valid email address.",
+          "error"
+        );
+
+        return;
+
+      }
+
+
+      /*
+       * PACKAGE CHECK
+       */
+
+      if (!selectedBundle) {
+
+        showMessage(
+          "Please select a data package.",
+          "error"
+        );
+
+        return;
+
+      }
+
+
+      payButton.disabled =
+        true;
+
+      payButton.textContent =
+        "Opening Paystack...";
+
+
+      /*
+       * Convert GH₵ to pesewas.
+       *
+       * GH₵5.00 = 500
+       * GH₵3.50 = 350
+       */
+
+      const amount =
+        Math.round(
+          selectedBundle.price * 100
+        );
+
+
+      try {
+
+        const paystack =
+          new PaystackPop();
+
+
+        paystack.newTransaction({
+
+          key:
+            PAYSTACK_PUBLIC_KEY,
+
+          email:
+            email,
+
+          amount:
+            amount,
+
+          currency:
+            "GHS",
+
+          channels:
+            ["mobile_money"],
+
+
+          metadata: {
+
+            phone:
+              phone,
+
+            network:
+              selectedBundle.network,
+
+            bundle:
+              selectedBundle.name,
+
+            bundleId:
+              selectedBundle.id
+
+          },
+
+
+          /*
+           * SUCCESS
+           */
+
+          onSuccess:
+            function(transaction) {
+
+              showMessage(
+                "Payment received successfully. Reference: " +
+                transaction.reference,
+                "success"
+              );
+
+
+              console.log(
+                "Payment reference:",
+                transaction.reference
+              );
+
+
+              /*
+               * IMPORTANT:
+               *
+               * A live payment must be verified
+               * on your secure backend before
+               * delivering data.
+               */
+
+              payButton.disabled =
+                false;
+
+              payButton.textContent =
+                "Pay with Paystack";
+
+            },
+
+
+          /*
+           * CANCELLED
+           */
+
+          onCancel:
+            function() {
+
+              showMessage(
+                "Payment cancelled.",
+                "error"
+              );
+
+
+              payButton.disabled =
+                false;
+
+              payButton.textContent =
+                "Pay with Paystack";
+
+            }
+
+        });
+
+
+      } catch(error) {
+
+        console.error(error);
+
+
+        showMessage(
+          "Unable to open Paystack checkout.",
+          "error"
+        );
+
+
+        payButton.disabled =
+          false;
+
+        payButton.textContent =
+          "Pay with Paystack";
+
+      }
+
+    }
+  );
+
+
+  /*
+   * START APPLICATION
+   */
+
+  renderBundles();
+
+</script>
+
+
+<script src="./script.js"></script></body></html>
